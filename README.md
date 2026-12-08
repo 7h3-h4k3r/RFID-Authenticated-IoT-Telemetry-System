@@ -6,7 +6,7 @@ An end-to-end, access-controlled environmental telemetry pipeline built on **Zep
 
 ## 🎥 Demo & Media
 
-* **LinkedIn Video Demo:** [Watch Project Walkthrough on LinkedIn](https://lnkd.in/p/eUb5Ar4e) *(Replace `#` with your LinkedIn post URL)*
+* **LinkedIn Video Demo:** [Watch Project Walkthrough on LinkedIn](https://lnkd.in/p/eUb5Ar4e) *
 ---
 
 ## 🏗️ System Architecture
