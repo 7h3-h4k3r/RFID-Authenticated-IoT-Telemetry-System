@@ -1,0 +1,375 @@
+[
+    {
+        "id": "1aaebf10f0f1091b",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a900a4f2fd74dcc2",
+        "type": "uibuilder",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "topic": "",
+        "url": "iot-dash",
+        "instancePath": "",
+        "okToGo": true,
+        "fwdInMessages": false,
+        "allowScripts": false,
+        "allowStyles": false,
+        "copyIndex": true,
+        "templateFolder": "blank",
+        "extTemplate": "",
+        "showfolder": false,
+        "reload": false,
+        "sourceFolder": "src",
+        "deployedVersion": "7.7.4",
+        "showMsgUib": false,
+        "title": "",
+        "descr": "",
+        "editurl": "vscode://file/home/oxbin-sh/.node-red/uibuilder/iot-dash/?windowId=_blank",
+        "x": 590,
+        "y": 200,
+        "wires": [
+            [
+                "55cd410683102916"
+            ],
+            [
+                "03cf0f6706099d5a"
+            ]
+        ]
+    },
+    {
+        "id": "23a3b1155b0f3089",
+        "type": "function",
+        "z": "1aaebf10f0f1091b",
+        "name": "function 1",
+        "func": "let user_id = msg.payload.id\nif (user_id === '93829FE4'){\n    msg.payload.ok = true;\n}\nelse{\n    msg.payload.ok = false;\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 120,
+        "wires": [
+            [
+                "ef8ae8af5f56090a",
+                "a900a4f2fd74dcc2",
+                "393a10b19775ece1"
+            ]
+        ]
+    },
+    {
+        "id": "ef8ae8af5f56090a",
+        "type": "debug",
+        "z": "1aaebf10f0f1091b",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "cc8a2d746907dbb4",
+        "type": "mqtt in",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "topic": "/iot/login",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5004983f3242070b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 160,
+        "wires": [
+            [
+                "23a3b1155b0f3089"
+            ]
+        ]
+    },
+    {
+        "id": "393a10b19775ece1",
+        "type": "mqtt out",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "topic": "/iot/cmd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5004983f3242070b",
+        "x": 720,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "c312c125bbda6f17",
+        "type": "mqtt in",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "topic": "/iot/sensor",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "5004983f3242070b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 280,
+        "wires": [
+            [
+                "57496ae212631722"
+            ]
+        ]
+    },
+    {
+        "id": "57496ae212631722",
+        "type": "function",
+        "z": "1aaebf10f0f1091b",
+        "name": "function 2",
+        "func": "var expected = flow.get(\"expected_seq\") || 0;\nvar current = msg.payload.sequence;\nvar lost = 0;\n\nif (current !== expected) {\n    lost = current > expected ? current - expected : 1;\n}\n\nflow.set(\"expected_seq\", current + 1);\nmsg.payload.packet_loss = lost;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 280,
+        "wires": [
+            [
+                "45caf4914f138f5d",
+                "a900a4f2fd74dcc2"
+            ]
+        ]
+    },
+    {
+        "id": "45caf4914f138f5d",
+        "type": "debug",
+        "z": "1aaebf10f0f1091b",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "55cd410683102916",
+        "type": "switch",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "/iot/cmd",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 810,
+        "y": 280,
+        "wires": [
+            [
+                "622ebe9f8a67803e"
+            ]
+        ]
+    },
+    {
+        "id": "622ebe9f8a67803e",
+        "type": "debug",
+        "z": "1aaebf10f0f1091b",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1080,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "b846e3f9c67f8f16",
+        "type": "http in",
+        "z": "1aaebf10f0f1091b",
+        "name": "PI Camera Stream",
+        "url": "/cam-stream",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 170,
+        "y": 400,
+        "wires": [
+            [
+                "e582a5eba6228d72"
+            ]
+        ]
+    },
+    {
+        "id": "e582a5eba6228d72",
+        "type": "function",
+        "z": "1aaebf10f0f1091b",
+        "name": "function 3",
+        "func": "const http = global.get('http') || require('http');\n\nconst res = msg.res._res;\nconst req = msg.req;\n\nconst proxyReq = http.get('http://172.20.134.119:8000/stream.mjpg', (proxyRes) => {\n    res.writeHead(proxyRes.statusCode, {\n        'Content-Type': proxyRes.headers['content-type'] || 'multipart/x-mixed-replace; boundary=FRAME',\n        'Cache-Control': 'no-cache, no-store, must-revalidate'\n    });\n    proxyRes.pipe(res);\n});\n\nproxyReq.on('error', (err) => {\n    node.warn(\"Camera stream error: \" + err.message);\n    if (!res.headersSent) res.writeHead(502);\n    res.end();\n});\n\nreq.on('close', () => {\n    proxyReq.destroy();\n});\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "03cf0f6706099d5a",
+        "type": "switch",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "property": "uibuilderCtrl",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "client connect",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 790,
+        "y": 420,
+        "wires": [
+            [
+                "1ce06116192918f9"
+            ]
+        ]
+    },
+    {
+        "id": "1ce06116192918f9",
+        "type": "change",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "reset",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "/iot/cmd",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 800,
+        "y": 520,
+        "wires": [
+            [
+                "c2c7628a95dedcae"
+            ]
+        ]
+    },
+    {
+        "id": "c2c7628a95dedcae",
+        "type": "mqtt out",
+        "z": "1aaebf10f0f1091b",
+        "name": "",
+        "topic": "/iot/cmd",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "5004983f3242070b",
+        "x": 1160,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "5004983f3242070b",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "da177c3ce18a84b2",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-uibuilder": "7.7.4"
+        }
+    }
+]

@@ -1,0 +1,9 @@
+RPLCD
+smbus2
+gpiozero
+mfrc522
+spidev
+RPi.GPIO
+python-dotenv
+pigpio
+paho-mqtt
